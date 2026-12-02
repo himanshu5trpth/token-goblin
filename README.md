@@ -16,8 +16,6 @@ Token Goblin is a Python library and terminal app for measuring LLM token saving
 
 ![Token Goblin terminal showing token comparisons, quality checks and prompt changes](assets/terminal-preview.gif)
 
-*Captured CLI output and real slash-command results, presented as a terminal replay. The offline demo uses synthetic token counts. See verification status for provider test coverage.*
-
 ## Why try it?
 
 | Your question | What you can inspect |
@@ -158,15 +156,9 @@ The JSON report records the dataset hash, version, model, generation settings, r
 
 ## Verification status
 
-| Provider | Interface | Release verification |
-| --- | --- | --- |
-| Hugging Face | Chat Completions router | Offline adapter tests, live status recorded in `benchmarks/status.json` |
-| OpenAI GPT | Chat Completions | Offline response and request fixtures |
-| Anthropic Claude | Messages | Offline response and request fixtures, including cache counts |
+Offline checks cover the Hugging Face, OpenAI and Anthropic adapters, token accounting, scoring, resume behavior and terminal commands. GitHub checks pass on Windows and Linux with Python 3.11 and 3.13.
 
-The 20 bundled cases are hand-authored development examples. They cover ticket labels and policy conditions, including distant exceptions. Published measurements should name the dataset, model, sample size and quality checks. The illustrative demo counts establish the terminal layout. A live report establishes usage for the cases and configuration recorded in that report.
-
-Live provider measurements are pending. The release includes offline adapter tests and the illustrative terminal demo. See `benchmarks/status.json` for the measurement status.
+The 20 bundled cases cover ticket classification and policy questions. The offline demo uses illustrative token counts. Live provider measurements are pending. See `benchmarks/status.json` for measurement status.
 
 ## Use it with an agent
 
