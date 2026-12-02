@@ -2,6 +2,12 @@
 
 # Token Goblin
 
+[![Tests](https://img.shields.io/github/actions/workflow/status/himanshu5trpth/token-goblin/tests.yml?branch=main&label=tests&logo=github&style=flat)](https://github.com/himanshu5trpth/token-goblin/actions/workflows/tests.yml)
+[![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776AB?logo=python&logoColor=white&style=flat)](https://github.com/himanshu5trpth/token-goblin/blob/main/pyproject.toml)
+[![License MIT](https://img.shields.io/github/license/himanshu5trpth/token-goblin?color=97CA00&style=flat)](LICENSE)
+[![GitHub stars](https://img.shields.io/github/stars/himanshu5trpth/token-goblin?style=flat&logo=github&color=E5B567)](https://github.com/himanshu5trpth/token-goblin/stargazers)
+[![Good first issues](https://img.shields.io/github/issues/himanshu5trpth/token-goblin/good%20first%20issue?label=good%20first%20issues&color=7057ff&style=flat)](https://github.com/himanshu5trpth/token-goblin/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22)
+
 **Measure token savings with answer quality checks.**
 
 Token Goblin is a Python library and terminal app for measuring LLM token savings. Compare shorter outputs or smaller document contexts with the same model, inspect input and output tokens, and evaluate both answers against your task requirements.
