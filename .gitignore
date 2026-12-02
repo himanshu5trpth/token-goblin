@@ -1,0 +1,17 @@
+HF-API.txt
+*API*.txt
+.env
+.env.*
+.conda/
+.goblin/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+build/
+dist/
+.venv/
+*.db
+*.sqlite*
+.local/

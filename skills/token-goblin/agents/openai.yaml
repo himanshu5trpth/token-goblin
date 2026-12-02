@@ -1,0 +1,4 @@
+interface:
+  display_name: "Token Goblin"
+  short_description: "Compare token savings and answer quality on your LLM tasks"
+  default_prompt: "Use $token-goblin to compare original and optimized requests on my cases, then report tokens saved and quality losses."

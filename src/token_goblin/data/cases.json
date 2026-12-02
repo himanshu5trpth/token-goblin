@@ -1,0 +1,306 @@
+[
+  {
+    "id": "ticket-01",
+    "mode": "compact",
+    "question": "I was charged twice for one order.",
+    "labels": [
+      "billing",
+      "technical",
+      "account"
+    ],
+    "expected": "billing"
+  },
+  {
+    "id": "ticket-02",
+    "mode": "compact",
+    "question": "The app crashes every time I upload a photo.",
+    "labels": [
+      "billing",
+      "technical",
+      "account"
+    ],
+    "expected": "technical"
+  },
+  {
+    "id": "ticket-03",
+    "mode": "compact",
+    "question": "Please update the email address on my profile.",
+    "labels": [
+      "billing",
+      "technical",
+      "account"
+    ],
+    "expected": "account"
+  },
+  {
+    "id": "ticket-04",
+    "mode": "compact",
+    "question": "My invoice shows an unexpected annual fee.",
+    "labels": [
+      "billing",
+      "technical",
+      "account"
+    ],
+    "expected": "billing"
+  },
+  {
+    "id": "ticket-05",
+    "mode": "compact",
+    "question": "I forgot my password and need to reset it.",
+    "labels": [
+      "billing",
+      "technical",
+      "account"
+    ],
+    "expected": "account"
+  },
+  {
+    "id": "ticket-06",
+    "mode": "compact",
+    "question": "Video playback freezes after ten seconds.",
+    "labels": [
+      "billing",
+      "technical",
+      "account"
+    ],
+    "expected": "technical"
+  },
+  {
+    "id": "ticket-07",
+    "mode": "compact",
+    "question": "I need a receipt for my last payment.",
+    "labels": [
+      "billing",
+      "technical",
+      "account"
+    ],
+    "expected": "billing"
+  },
+  {
+    "id": "ticket-08",
+    "mode": "compact",
+    "question": "How do I delete my profile?",
+    "labels": [
+      "billing",
+      "technical",
+      "account"
+    ],
+    "expected": "account"
+  },
+  {
+    "id": "ticket-09",
+    "mode": "compact",
+    "question": "The export button gives a 500 error.",
+    "labels": [
+      "billing",
+      "technical",
+      "account"
+    ],
+    "expected": "technical"
+  },
+  {
+    "id": "ticket-10",
+    "mode": "compact",
+    "question": "The payment went through but the invoice amount is wrong.",
+    "labels": [
+      "billing",
+      "technical",
+      "account"
+    ],
+    "expected": "billing"
+  },
+  {
+    "id": "policy-refund-1",
+    "mode": "context",
+    "question": "What is the refund deadline and does it apply to final sale items?",
+    "context": "Refund policy\nRefund requests must arrive within 30 days of delivery.\n\nShipping\nStandard shipping takes five working days. Express shipping takes two.\n\nOffice hours\nOur office opens at nine and closes at five on working days.\n\nPackaging\nOrders arrive in recycled cardboard boxes with paper cushioning.\n\nColors\nProducts come in blue, green, black and white depending on stock.\n\nMaintenance\nWipe the product with a dry cloth. Store it indoors.\n\nNewsletter\nThe monthly newsletter includes product news and staff interviews.\n\nCareers\nOpen positions appear on the careers page each Friday.\n\nGift wrapping\nGift wrapping includes plain paper and a handwritten message.\n\nException\nFinal sale items are ineligible for a refund.",
+    "required": [
+      [
+        "30 days"
+      ],
+      [
+        "final sale"
+      ],
+      [
+        "ineligible",
+        "not eligible",
+        "non-refundable",
+        "cannot",
+        "no refund"
+      ]
+    ],
+    "keep": 1
+  },
+  {
+    "id": "policy-warranty-1",
+    "mode": "context",
+    "question": "How long is the warranty and is water damage covered?",
+    "context": "Warranty\nThe warranty lasts 12 months from purchase.\n\nShipping\nStandard shipping takes five working days. Express shipping takes two.\n\nOffice hours\nOur office opens at nine and closes at five on working days.\n\nPackaging\nOrders arrive in recycled cardboard boxes with paper cushioning.\n\nColors\nProducts come in blue, green, black and white depending on stock.\n\nMaintenance\nWipe the product with a dry cloth. Store it indoors.\n\nNewsletter\nThe monthly newsletter includes product news and staff interviews.\n\nCareers\nOpen positions appear on the careers page each Friday.\n\nGift wrapping\nGift wrapping includes plain paper and a handwritten message.\n\nException\nWater damage is excluded from warranty coverage.",
+    "required": [
+      [
+        "12 months",
+        "one year"
+      ],
+      [
+        "water"
+      ],
+      [
+        "excluded",
+        "not covered",
+        "does not cover"
+      ]
+    ],
+    "keep": 1
+  },
+  {
+    "id": "policy-cancel-1",
+    "mode": "context",
+    "question": "When can I cancel a booking and can I cancel a prepaid booking?",
+    "context": "Cancellation\nCustomers may cancel up to 48 hours before the booking.\n\nShipping\nStandard shipping takes five working days. Express shipping takes two.\n\nOffice hours\nOur office opens at nine and closes at five on working days.\n\nPackaging\nOrders arrive in recycled cardboard boxes with paper cushioning.\n\nColors\nProducts come in blue, green, black and white depending on stock.\n\nMaintenance\nWipe the product with a dry cloth. Store it indoors.\n\nNewsletter\nThe monthly newsletter includes product news and staff interviews.\n\nCareers\nOpen positions appear on the careers page each Friday.\n\nGift wrapping\nGift wrapping includes plain paper and a handwritten message.\n\nException\nPrepaid bookings cannot be canceled.",
+    "required": [
+      [
+        "48 hours"
+      ],
+      [
+        "prepaid"
+      ],
+      [
+        "cannot",
+        "not",
+        "non-cancel"
+      ]
+    ],
+    "keep": 1
+  },
+  {
+    "id": "policy-support-1",
+    "mode": "context",
+    "question": "When does standard support reply and what about holidays?",
+    "context": "Support\nStandard support replies within 24 hours.\n\nShipping\nStandard shipping takes five working days. Express shipping takes two.\n\nOffice hours\nOur office opens at nine and closes at five on working days.\n\nPackaging\nOrders arrive in recycled cardboard boxes with paper cushioning.\n\nColors\nProducts come in blue, green, black and white depending on stock.\n\nMaintenance\nWipe the product with a dry cloth. Store it indoors.\n\nNewsletter\nThe monthly newsletter includes product news and staff interviews.\n\nCareers\nOpen positions appear on the careers page each Friday.\n\nGift wrapping\nGift wrapping includes plain paper and a handwritten message.\n\nException\nDuring public holidays support replies within 72 hours.",
+    "required": [
+      [
+        "24 hours"
+      ],
+      [
+        "72 hours"
+      ]
+    ],
+    "keep": 1
+  },
+  {
+    "id": "policy-storage-1",
+    "mode": "context",
+    "question": "How much storage does a free account get and do attachments count?",
+    "context": "Storage\nFree accounts receive 5 GB of storage.\n\nShipping\nStandard shipping takes five working days. Express shipping takes two.\n\nOffice hours\nOur office opens at nine and closes at five on working days.\n\nPackaging\nOrders arrive in recycled cardboard boxes with paper cushioning.\n\nColors\nProducts come in blue, green, black and white depending on stock.\n\nMaintenance\nWipe the product with a dry cloth. Store it indoors.\n\nNewsletter\nThe monthly newsletter includes product news and staff interviews.\n\nCareers\nOpen positions appear on the careers page each Friday.\n\nGift wrapping\nGift wrapping includes plain paper and a handwritten message.\n\nException\nAttachments count toward the storage allowance.",
+    "required": [
+      [
+        "5 gb",
+        "5gb"
+      ],
+      [
+        "attachments"
+      ],
+      [
+        "count"
+      ]
+    ],
+    "keep": 1
+  },
+  {
+    "id": "policy-refund-2",
+    "mode": "context",
+    "question": "What is the refund deadline and does it apply to final sale items?",
+    "context": "Shipping\nStandard shipping takes five working days. Express shipping takes two.\n\nOffice hours\nOur office opens at nine and closes at five on working days.\n\nPackaging\nOrders arrive in recycled cardboard boxes with paper cushioning.\n\nColors\nProducts come in blue, green, black and white depending on stock.\n\nRefund policy\nRefund requests must arrive within 30 days of delivery.\n\nMaintenance\nWipe the product with a dry cloth. Store it indoors.\n\nNewsletter\nThe monthly newsletter includes product news and staff interviews.\n\nCareers\nOpen positions appear on the careers page each Friday.\n\nGift wrapping\nGift wrapping includes plain paper and a handwritten message.\n\nException\nFinal sale items are ineligible for a refund.",
+    "required": [
+      [
+        "30 days"
+      ],
+      [
+        "final sale"
+      ],
+      [
+        "ineligible",
+        "not eligible",
+        "non-refundable",
+        "cannot",
+        "no refund"
+      ]
+    ],
+    "keep": 1
+  },
+  {
+    "id": "policy-warranty-2",
+    "mode": "context",
+    "question": "How long is the warranty and is water damage covered?",
+    "context": "Shipping\nStandard shipping takes five working days. Express shipping takes two.\n\nOffice hours\nOur office opens at nine and closes at five on working days.\n\nPackaging\nOrders arrive in recycled cardboard boxes with paper cushioning.\n\nColors\nProducts come in blue, green, black and white depending on stock.\n\nWarranty\nThe warranty lasts 12 months from purchase.\n\nMaintenance\nWipe the product with a dry cloth. Store it indoors.\n\nNewsletter\nThe monthly newsletter includes product news and staff interviews.\n\nCareers\nOpen positions appear on the careers page each Friday.\n\nGift wrapping\nGift wrapping includes plain paper and a handwritten message.\n\nException\nWater damage is excluded from warranty coverage.",
+    "required": [
+      [
+        "12 months",
+        "one year"
+      ],
+      [
+        "water"
+      ],
+      [
+        "excluded",
+        "not covered",
+        "does not cover"
+      ]
+    ],
+    "keep": 1
+  },
+  {
+    "id": "policy-cancel-2",
+    "mode": "context",
+    "question": "When can I cancel a booking and can I cancel a prepaid booking?",
+    "context": "Shipping\nStandard shipping takes five working days. Express shipping takes two.\n\nOffice hours\nOur office opens at nine and closes at five on working days.\n\nPackaging\nOrders arrive in recycled cardboard boxes with paper cushioning.\n\nColors\nProducts come in blue, green, black and white depending on stock.\n\nCancellation\nCustomers may cancel up to 48 hours before the booking.\n\nMaintenance\nWipe the product with a dry cloth. Store it indoors.\n\nNewsletter\nThe monthly newsletter includes product news and staff interviews.\n\nCareers\nOpen positions appear on the careers page each Friday.\n\nGift wrapping\nGift wrapping includes plain paper and a handwritten message.\n\nException\nPrepaid bookings cannot be canceled.",
+    "required": [
+      [
+        "48 hours"
+      ],
+      [
+        "prepaid"
+      ],
+      [
+        "cannot",
+        "not",
+        "non-cancel"
+      ]
+    ],
+    "keep": 1
+  },
+  {
+    "id": "policy-support-2",
+    "mode": "context",
+    "question": "When does standard support reply and what about holidays?",
+    "context": "Shipping\nStandard shipping takes five working days. Express shipping takes two.\n\nOffice hours\nOur office opens at nine and closes at five on working days.\n\nPackaging\nOrders arrive in recycled cardboard boxes with paper cushioning.\n\nColors\nProducts come in blue, green, black and white depending on stock.\n\nSupport\nStandard support replies within 24 hours.\n\nMaintenance\nWipe the product with a dry cloth. Store it indoors.\n\nNewsletter\nThe monthly newsletter includes product news and staff interviews.\n\nCareers\nOpen positions appear on the careers page each Friday.\n\nGift wrapping\nGift wrapping includes plain paper and a handwritten message.\n\nException\nDuring public holidays support replies within 72 hours.",
+    "required": [
+      [
+        "24 hours"
+      ],
+      [
+        "72 hours"
+      ]
+    ],
+    "keep": 1
+  },
+  {
+    "id": "policy-storage-2",
+    "mode": "context",
+    "question": "How much storage does a free account get and do attachments count?",
+    "context": "Shipping\nStandard shipping takes five working days. Express shipping takes two.\n\nOffice hours\nOur office opens at nine and closes at five on working days.\n\nPackaging\nOrders arrive in recycled cardboard boxes with paper cushioning.\n\nColors\nProducts come in blue, green, black and white depending on stock.\n\nStorage\nFree accounts receive 5 GB of storage.\n\nMaintenance\nWipe the product with a dry cloth. Store it indoors.\n\nNewsletter\nThe monthly newsletter includes product news and staff interviews.\n\nCareers\nOpen positions appear on the careers page each Friday.\n\nGift wrapping\nGift wrapping includes plain paper and a handwritten message.\n\nException\nAttachments count toward the storage allowance.",
+    "required": [
+      [
+        "5 gb",
+        "5gb"
+      ],
+      [
+        "attachments"
+      ],
+      [
+        "count"
+      ]
+    ],
+    "keep": 1
+  }
+]

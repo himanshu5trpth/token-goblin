@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "token-goblin"
+version = "0.1.0"
+description = "Measure LLM token savings and answer quality in your terminal"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{name = "Himanshu Tripathi"}]
+keywords = ["llm", "token-optimization", "prompt-compression", "tui", "api-cost"]
+dependencies = ["httpx>=0.27,<1", "prompt-toolkit>=3,<4"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<10", "pytest-asyncio>=0.24,<2", "build>=1,<2", "ruff>=0.9,<1", "pillow>=10,<13"]
+
+[project.scripts]
+apicc = "token_goblin.cli:main"
+token-goblin = "token_goblin.cli:main"
+
+[project.urls]
+Repository = "https://github.com/himanshu5trpth/token-goblin"
+Issues = "https://github.com/himanshu5trpth/token-goblin/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+token_goblin = ["data/*.json"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 110
