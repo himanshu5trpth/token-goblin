@@ -1,10 +1,17 @@
 {
-  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "token-goblin",
+  "displayName": "Token Goblin",
   "version": "0.1.0",
   "description": "Measure LLM token savings and answer quality with paired terminal experiments.",
-  "author": {"name": "Himanshu Tripathi"},
+  "author": {
+    "name": "Himanshu Tripathi"
+  },
+  "homepage": "https://github.com/himanshu5trpth/token-goblin",
   "repository": "https://github.com/himanshu5trpth/token-goblin",
-  "license": "MIT",
-  "keywords": ["llm", "prompt-compression", "token-savings", "tui"]
+  "logo": "assets/logo.png",
+  "suggestedPrompts": [
+    "Run the offline Token Goblin demo and inspect token savings",
+    "Compare compact output vs baseline on my classification cases",
+    "Audit context selection quality checks and prompt diffs"
+  ]
 }

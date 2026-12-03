@@ -1,0 +1,13 @@
+{
+  "name": "token-goblin-marketplace",
+  "owner": {
+    "name": "Himanshu Tripathi"
+  },
+  "plugins": [
+    {
+      "name": "token-goblin",
+      "source": "./",
+      "description": "Measure LLM token savings and answer quality with paired terminal experiments."
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "token-goblin-marketplace",
+  "owner": {
+    "name": "Himanshu Tripathi"
+  },
+  "metadata": {
+    "description": "Install Token Goblin directly from GitHub for Claude.",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "token-goblin",
+      "source": "./",
+      "description": "Measure LLM token savings and answer quality with paired terminal experiments."
+    }
+  ]
+}

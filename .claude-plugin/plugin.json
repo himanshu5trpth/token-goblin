@@ -1,0 +1,17 @@
+{
+  "name": "token-goblin",
+  "version": "0.1.0",
+  "description": "Measure LLM token savings and answer quality with paired terminal experiments.",
+  "author": {
+    "name": "Himanshu Tripathi"
+  },
+  "repository": "https://github.com/himanshu5trpth/token-goblin",
+  "license": "MIT",
+  "keywords": [
+    "llm",
+    "prompt-compression",
+    "token-savings",
+    "tui",
+    "ai-skills"
+  ]
+}

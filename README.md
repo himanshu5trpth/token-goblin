@@ -1,6 +1,10 @@
-<p align="center"><img src="assets/logo.png" width="160" alt="Token Goblin mascot holding a gold token"></p>
+<div align="center">
+
+<img src="assets/logo.png" width="220" alt="Token Goblin mascot holding a gold token" />
 
 # Token Goblin
+
+*Measure token savings with answer quality checks.*
 
 [![Tests](https://img.shields.io/github/actions/workflow/status/himanshu5trpth/token-goblin/tests.yml?branch=main&label=tests&logo=github&style=flat)](https://github.com/himanshu5trpth/token-goblin/actions/workflows/tests.yml)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776AB?logo=python&logoColor=white&style=flat)](https://github.com/himanshu5trpth/token-goblin/blob/main/pyproject.toml)
@@ -8,7 +12,7 @@
 [![GitHub stars](https://img.shields.io/github/stars/himanshu5trpth/token-goblin?style=flat&logo=github&color=E5B567)](https://github.com/himanshu5trpth/token-goblin/stargazers)
 [![Good first issues](https://img.shields.io/github/issues/himanshu5trpth/token-goblin/good%20first%20issue?label=good%20first%20issues&color=7057ff&style=flat)](https://github.com/himanshu5trpth/token-goblin/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22)
 
-**Measure token savings with answer quality checks.**
+</div>
 
 Token Goblin is a Python library and terminal app for measuring LLM token savings. Compare shorter outputs or smaller document contexts with the same model, inspect input and output tokens, and evaluate both answers against your task requirements.
 
@@ -162,7 +166,25 @@ The 20 bundled cases cover ticket classification and policy questions. The offli
 
 ## Use it with an agent
 
-The repository includes `skills/token-goblin/SKILL.md`, a root `SKILL.md` copy, `skill.skill`, and a portable `plugin.json`. The `.skill` file is a ZIP archive containing the skill folder. The plugin loads the skill from `skills/token-goblin/`. Install the Python package in the environment used by your agent before asking it to run comparisons.
+This repository works directly for **Claude**, **Antigravity**, **ChatGPT / Codex**, and local CLI use. It ships `skills/token-goblin/SKILL.md`, a root `SKILL.md` copy, `skill.skill`, root `plugin.json`, `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`, and `.agents/plugins/marketplace.json`. Install the Python package in the environment used by your agent before asking it to run comparisons.
+
+```shell
+# Claude (run inside Claude)
+/plugin marketplace add himanshu5trpth/token-goblin
+/plugin install token-goblin@token-goblin-marketplace
+
+# Antigravity (Windows PowerShell)
+git clone https://github.com/himanshu5trpth/token-goblin.git "$HOME\.gemini\config\plugins\token-goblin"
+
+# Antigravity (macOS / Linux)
+git clone https://github.com/himanshu5trpth/token-goblin.git ~/.gemini/config/plugins/token-goblin
+
+# ChatGPT / Codex (Windows PowerShell)
+git clone https://github.com/himanshu5trpth/token-goblin.git "$HOME\.codex\skills\token-goblin"
+
+# Direct ZIP download
+curl -L -o token-goblin.zip https://github.com/himanshu5trpth/token-goblin/archive/refs/heads/main.zip
+```
 
 ## Contribute a case
 
