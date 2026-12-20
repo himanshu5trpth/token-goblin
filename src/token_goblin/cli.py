@@ -1,6 +1,7 @@
 """Command line entry points and resumable paired benchmarks."""
 
 import argparse
+import csv
 import json
 import os
 import sys
@@ -77,15 +78,49 @@ def _run_benchmark(provider, cases, output: Path, resume=False, progress=None):
     return report
 
 
+def _csv_cell(value):
+    if not isinstance(value, str):
+        return value
+    # Some spreadsheet importers ignore whitespace before a formula.
+    prefixes = ("=", "+", "-", "@", "＝", "＋", "－", "＠")
+    if value.startswith(("\t", "\r", "\n")) or value.lstrip().startswith(prefixes):
+        return "'" + value
+    return value
+
+
+def export_csv(source: Path, output: Path):
+    report = json.loads(source.read_text(encoding="utf-8"))
+    if not isinstance(report["results"], list):
+        raise TypeError("Expected a list of report results.")
+    sides = ("baseline", "optimized")
+    fields = ("input_tokens", "output_tokens", "correct")
+    header = ["id", "provider", "model"] + [f"{side}_{field}" for side in sides for field in fields]
+    rows = []
+    for pair in report["results"]:
+        row = [pair["id"], report["provider"], report["model"]]
+        for side in sides:
+            if not isinstance(pair[side], dict):
+                raise TypeError(f"Invalid {side} result.")
+            row.extend(pair[side].get(field) for field in fields)
+        rows.append([_csv_cell(value) for value in row])
+
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with output.open("x", encoding="utf-8", newline="") as stream:
+        writer = csv.writer(stream)
+        writer.writerow(header)
+        writer.writerows(rows)
+
+
 def main(argv=None):
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(description="Token Goblin — measure tokens saved and answers lost")
-    parser.add_argument("command", nargs="?", choices=["tui", "demo", "benchmark", "budget"], default="tui")
+    parser.add_argument("command", nargs="?", choices=["tui", "demo", "benchmark", "budget", "export"], default="tui")
     parser.add_argument("--provider", choices=["hf", "openai", "anthropic"], default="hf")
     parser.add_argument("--model", default="Qwen/Qwen2.5-7B-Instruct:featherless-ai")
     parser.add_argument("--cases", type=Path)
-    parser.add_argument("--output", type=Path, default=Path(".goblin/report.json"))
+    parser.add_argument("--report", type=Path, help="Saved benchmark JSON to export")
+    parser.add_argument("--output", type=Path)
     parser.add_argument("--key-file")
     parser.add_argument("--limit", type=int, default=20)
     parser.add_argument("--max-tokens", type=int, default=256)
@@ -93,6 +128,14 @@ def main(argv=None):
     parser.add_argument("--json", action="store_true", help="Print a machine-readable report")
     args = parser.parse_args(argv)
     try:
+        if args.command == "export":
+            if not args.report or not args.output:
+                raise ValueError("Use export --report INPUT.json --output OUTPUT.csv.")
+            export_csv(args.report, args.output)
+            return 0
+        if args.report:
+            raise ValueError("--report is only available with export.")
+        args.output = args.output or Path(".goblin/report.json")
         store = Store()
         if args.command == "budget":
             print(f"{store.used}/50 live calls reserved. {50 - store.used} remaining.")

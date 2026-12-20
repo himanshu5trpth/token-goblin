@@ -87,6 +87,16 @@ apicc benchmark --provider openai --model YOUR_MODEL --limit 2 --output .goblin/
 apicc benchmark --provider anthropic --model YOUR_MODEL --limit 2 --output .goblin/claude.json
 ```
 
+Export a saved report to a new CSV file without loading credentials, opening the call ledger or contacting a provider:
+
+```sh
+apicc export --report .goblin/report.json --output pairs.csv
+```
+
+Each row contains the case ID, provider, model and both versions' input tokens, output tokens and correctness flags. Missing counts are blank. Prompts and answers stay in the JSON file. The export refuses to overwrite an existing file.
+
+The CSV prefixes text that could start a spreadsheet formula with an apostrophe. Use the JSON report if you need the original values.
+
 Resume an interrupted run with the same dataset and settings. Completed case IDs retain their original results, including failures. A change to the dataset, model or settings requires a fresh report. A fresh report still uses the existing call ledger.
 
 ```bash
