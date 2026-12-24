@@ -8,6 +8,7 @@ import sys
 from contextlib import contextmanager
 from pathlib import Path
 
+from . import __version__
 from .engine import compare, demo_report, load_cases, new_report, summarize
 from .providers import Provider, read_key
 from .store import Store
@@ -115,6 +116,7 @@ def main(argv=None):
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(description="Token Goblin — measure tokens saved and answers lost")
+    parser.add_argument("--version", action="version", version=__version__)
     parser.add_argument("command", nargs="?", choices=["tui", "demo", "benchmark", "budget", "export"], default="tui")
     parser.add_argument("--provider", choices=["hf", "openai", "anthropic"], default="hf")
     parser.add_argument("--model", default="Qwen/Qwen2.5-7B-Instruct:featherless-ai")
